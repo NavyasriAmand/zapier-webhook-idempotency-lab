@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Check repository hygiene
+        run: python3 tools/check_repo_hygiene.py
+
+      - name: Run AST and line-length lint
+        run: python3 tools/check_lint.py
+
+      - name: Run test suite and line coverage
+        run: PYTHONPATH=src python3 tools/run_tests.py
+
+      - name: Verify README numbers against committed receipts
+        run: python3 tools/check_numbers.py
+
+      - name: Smoke-test CLI exit codes (2 on conflicts/leaks, 0 on --allow-faults)
+        run: |
+          set +e
+          PYTHONPATH=src python3 -m zapier_webhook_idempotency_lab.cli >/dev/null
+          STRICT_CODE=$?
+          set -e
+          if [ "$STRICT_CODE" -ne 2 ]; then
+            echo "Expected exit code 2 on storm stream, got $STRICT_CODE"
+            exit 1
+          fi
+          PYTHONPATH=src python3 -m zapier_webhook_idempotency_lab.cli --allow-faults >/dev/null
+
+      - name: Publish coverage summary
+        if: always()
+        run: |
+          if [ -f coverage.json ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            python3 - << 'PYEOF'
+          import json, os
+          data = json.loads(open("coverage.json", encoding="utf-8").read())
+          totals = data["totals"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("### Webhook Idempotency Lab Verification\n\n")
+              fh.write(
+                  f"- Line coverage: **{totals['percent_covered']:.2f}%** "
+                  f"({totals['covered_lines']}/{totals['num_statements']} statements)\n"
+              )
+          PYEOF
+          fi
+
+      - name: Upload test and coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-py${{ matrix.python-version }}
+          path: |
+            junit.xml
+            coverage.json
+          if-no-files-found: warn
