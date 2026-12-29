@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zapier-webhook-idempotency-lab"
+version = "1.0.0"
+description = "Deterministic webhook idempotency ledger, payload-hash conflict detector, and retry-storm simulator."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Navyasri Amand", email = "navyawork8121@gmail.com"}]
+dependencies = []
+
+[project.scripts]
+webhook-idempotency-lab = "zapier_webhook_idempotency_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
