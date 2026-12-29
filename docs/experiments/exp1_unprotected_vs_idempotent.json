@@ -1,0 +1,12 @@
+{
+  "experiment": "exp1_unprotected_vs_idempotent",
+  "total_deliveries": 120,
+  "unique_events": 68,
+  "applied_count": 60,
+  "duplicates_suppressed": 48,
+  "payload_conflicts": 4,
+  "stale_ignored": 8,
+  "unprotected_duplicate_side_effects": 52,
+  "unprotected_state_regressions": 8,
+  "duplicate_suppression_rate_pct": 100.0
+}

@@ -1,0 +1,45 @@
+{
+  "experiment": "exp2_ttl_eviction_sweep",
+  "ttl_5m_leaks": 52,
+  "ttl_60m_leaks": 12,
+  "ttl_180m_leaks": 0,
+  "zero_leak_ttl_floor_min": 180,
+  "sweep": [
+    {
+      "ttl_minutes": 5,
+      "ttl_leaks": 52,
+      "duplicates_suppressed": 0,
+      "suppression_rate_pct": 0.0
+    },
+    {
+      "ttl_minutes": 15,
+      "ttl_leaks": 16,
+      "duplicates_suppressed": 36,
+      "suppression_rate_pct": 69.2
+    },
+    {
+      "ttl_minutes": 60,
+      "ttl_leaks": 12,
+      "duplicates_suppressed": 36,
+      "suppression_rate_pct": 76.9
+    },
+    {
+      "ttl_minutes": 180,
+      "ttl_leaks": 0,
+      "duplicates_suppressed": 48,
+      "suppression_rate_pct": 100.0
+    },
+    {
+      "ttl_minutes": 360,
+      "ttl_leaks": 0,
+      "duplicates_suppressed": 48,
+      "suppression_rate_pct": 100.0
+    },
+    {
+      "ttl_minutes": 1440,
+      "ttl_leaks": 0,
+      "duplicates_suppressed": 48,
+      "suppression_rate_pct": 100.0
+    }
+  ]
+}

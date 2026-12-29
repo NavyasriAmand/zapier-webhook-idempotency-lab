@@ -1,0 +1,8 @@
+{
+  "experiment": "exp3_version_guard_ablation",
+  "unprotected_state_regressions": 8,
+  "stale_blocked_with_guard": 8,
+  "stale_leaked_without_guard": 8,
+  "applied_with_guard": 60,
+  "applied_without_guard": 68
+}
