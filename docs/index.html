@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>zapier-webhook-idempotency-lab | Interactive Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="glass-nav">
+      <a class="brand" href="#">zapier-webhook-idempotency-lab</a>
+      <div class="nav-links">
+        <a href="#simulator">Simulator</a>
+        <a href="#claims">Claims</a>
+        <a href="#evidence">Evidence</a>
+        <button class="theme-btn" id="themeToggle" type="button">Dark Glass</button>
+      </div>
+    </nav>
+  </div>
+  <main>
+    <header class="glass-card">
+      <p class="eyebrow">Workflow Automation Reliability</p>
+      <h1>zapier-webhook-idempotency-lab</h1>
+      <p class="lead">
+        Deterministic webhook idempotency ledger, SHA-256 payload-hash conflict detector,
+        and retry-storm simulator built in zero-dependency Python.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/NavyasriAmand/zapier-webhook-idempotency-lab">View Repository</a>
+        <a class="btn btn-ghost" href="https://github.com/NavyasriAmand/zapier-webhook-idempotency-lab/blob/main/docs/metrics.json">Verified Receipts JSON</a>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-lbl">Duplicate Suppression</div>
+        <div class="kpi-val">100.0%</div>
+        <div>48 retries suppressed cleanly</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Zero-Leak TTL Floor</div>
+        <div class="kpi-val">180 min</div>
+        <div>12 leaks at 60m retention</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Conflicts &amp; Stale Blocked</div>
+        <div class="kpi-val">4 / 8</div>
+        <div>Payload mutations &amp; stale versions</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Verified Line Coverage</div>
+        <div class="kpi-val">100.00%</div>
+        <div>6 property-named tests</div>
+      </div>
+    </div>
+
+    <section class="glass-card" id="simulator">
+      <h2>Interactive Retry-Storm &amp; TTL Simulator</h2>
+      <p>Adjust webhook volume, retry multiplier, and cache TTL to see live leakage risk.</p>
+      <div class="sim-grid">
+        <div class="sim-ctrl">
+          <label>Unique Events <span id="evVal">60</span></label>
+          <input id="evSlider" type="range" min="20" max="500" step="10" value="60" />
+        </div>
+        <div class="sim-ctrl">
+          <label>Retry Storm Ratio (%) <span id="retVal">80%</span></label>
+          <input id="retSlider" type="range" min="10" max="200" step="10" value="80" />
+        </div>
+        <div class="sim-ctrl">
+          <label>Idempotency TTL (min) <span id="ttlVal">180 min</span></label>
+          <input id="ttlSlider" type="range" min="5" max="1440" step="5" value="180" />
+        </div>
+      </div>
+      <div class="sim-out">
+        <div class="sim-pill"><div class="kpi-lbl">Duplicates Prevented</div>
+          <div class="kpi-val" id="outPrev">48</div></div>
+        <div class="sim-pill"><div class="kpi-lbl">Estimated TTL Leaks</div>
+          <div class="kpi-val" id="outLeaks">0</div></div>
+        <div class="sim-pill"><div class="kpi-lbl">Effective Suppression</div>
+          <div class="kpi-val" id="outRate">100.0%</div></div>
+      </div>
+    </section>
+
+    <section class="glass-card" id="claims">
+      <h2>Interactive Experiment Claims</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="c1" type="button">Claim 1: Retry Storm</button>
+        <button class="tab-btn" data-tab="c2" type="button">Claim 2: TTL Floor</button>
+        <button class="tab-btn" data-tab="c3" type="button">Claim 3: Version Guard</button>
+      </div>
+      <div class="tab-panel active" id="c1">
+        <table>
+          <tr><th>Metric</th><th>Unprotected Handler</th><th>Idempotent Ledger</th></tr>
+          <tr><td>Duplicate Side-Effects</td>
+            <td>52</td><td>0</td></tr>
+          <tr><td>Payload Conflicts Caught</td>
+            <td>0 (silent corruption)</td><td>4</td></tr>
+          <tr><td>Stale State Regressions</td>
+            <td>8</td>
+            <td>0 (8 blocked)</td></tr>
+        </table>
+      </div>
+      <div class="tab-panel" id="c2">
+        <table>
+          <tr><th>TTL Window</th><th>Leaked Duplicates</th><th>Status</th></tr>
+          <tr><td>5 minutes</td><td>52</td><td>High Leakage</td></tr>
+          <tr><td>60 minutes</td><td>12</td><td>Delayed Retry Leakage</td></tr>
+          <tr><td>180 minutes</td>
+            <td>0</td><td>Zero-Leakage Floor</td></tr>
+        </table>
+      </div>
+      <div class="tab-panel" id="c3">
+        <table>
+          <tr><th>Configuration</th><th>Stale Regressions Leaked</th><th>Applied Count</th></tr>
+          <tr><td>Version Guard Disabled</td>
+            <td>8</td><td>68 (corrupted)</td></tr>
+          <tr><td>Version Guard Enabled</td><td>0</td><td>60 (exact)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="glass-card" id="evidence">
+      <h2>Verified Evidence &amp; Architecture</h2>
+      <img class="evidence" src="evidence/webhook_idempotency_overview.png"
+           alt="Webhook Idempotency Evidence" />
+      <div style="height:18px"></div>
+      <img class="evidence" src="architecture.svg"
+           alt="Webhook Idempotency Architecture" />
+    </section>
+
+    <section class="glass-card">
+      <h2>Reproduce Locally</h2>
+      <div class="code-wrap">
+        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+        <pre id="cliCmd">make verify
+PYTHONPATH=src python3 -m zapier_webhook_idempotency_lab.cli --json --allow-faults</pre>
+      </div>
+    </section>
+
+    <footer>Built by Navyasri Amand &middot; Zero-dependency Python 3.11-3.13</footer>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const tBtn = document.getElementById("themeToggle");
+    tBtn.addEventListener("click", () => {
+      const dark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", dark ? "light" : "dark");
+      tBtn.textContent = dark ? "Dark Glass" : "Light Glass";
+    });
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn,.tab-panel")
+          .forEach((e) => e.classList.remove("active"));
+        b.classList.add("active");
+        document.getElementById(b.dataset.tab).classList.add("active");
+      });
+    });
+    function updateSim() {
+      const ev = Number(document.getElementById("evSlider").value);
+      const ret = Number(document.getElementById("retSlider").value);
+      const ttl = Number(document.getElementById("ttlSlider").value);
+      document.getElementById("evVal").textContent = ev;
+      document.getElementById("retVal").textContent = ret + "%";
+      document.getElementById("ttlVal").textContent = ttl + " min";
+      const dupes = Math.round(ev * (ret / 100));
+      const leakRatio = ttl < 15 ? 0.92 : ttl < 60 ? 0.45 : ttl < 180 ? 0.25 : 0.0;
+      const leaks = Math.round(dupes * leakRatio);
+      const prevented = dupes - leaks;
+      const rate = dupes > 0 ? ((prevented / dupes) * 100).toFixed(1) : "100.0";
+      document.getElementById("outPrev").textContent = prevented;
+      document.getElementById("outLeaks").textContent = leaks;
+      document.getElementById("outRate").textContent = rate + "%";
+    }
+    ["evSlider", "retSlider", "ttlSlider"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateSim);
+    });
+    updateSim();
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("cliCmd").textContent);
+      const b = document.getElementById("copyBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = "Copy"; }, 1400);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="Zapier Webhook Idempotency Lab">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22291D"/>
+      <stop offset="55%" stop-color="#384031"/>
+      <stop offset="100%" stop-color="#7B5B78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
+  <rect x="28" y="28" width="1144" height="204" rx="12" fill="#FFFFFF" fill-opacity="0.10" stroke="#CE9EC8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="64" y="62" width="10" height="136" rx="5" fill="#CE9EC8"/>
+  <text x="96" y="108" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#FAF5FA">zapier-webhook-idempotency-lab</text>
+  <text x="96" y="148" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#E9D6E7">Deterministic webhook idempotency ledger, payload-hash conflict detector, and retry-storm lab</text>
+  <text x="96" y="186" font-family="ui-monospace, monospace" font-size="16" fill="#CE9EC8">100.0% duplicate suppression  |  180 min zero-leak TTL floor  |  100.00% coverage</text>
+</svg>
