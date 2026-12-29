@@ -26,8 +26,8 @@ def build_retry_storm_stream() -> list[WebhookEvent]:
         payload = f'{{"deal":"{deal}","stage":{ver},"amount":{(idx + 1) * 250}}}'
         events.append(WebhookEvent(key, deal, ver, ts, payload))
 
-    # 12 delayed webhook retries arriving 180 minutes later (tests TTL window)
-    for idx in range(12):
+    # 12 delayed webhook retries arriving 180 minutes later on latest version (tests TTL window)
+    for idx in range(40, 52):
         deal = f"deal-{(idx % 20) + 1:02d}"
         ver = (idx // 20) + 1
         ts = (idx * 4) + 180
